@@ -113,9 +113,28 @@ Metadata inventory does not refresh or wake tabs. Captures distinguish live,
 retained and newly fetched content; missed events and discarded memory are not
 fabricated through a hidden reload.
 
+`process.run` runs a program and waits for it. For work that may outlast one call,
+`process.start` runs it as a background job. The request ID is the job ID, and
+repeating it returns that job instead of running the program again. Read output
+as it arrives with `process.wait` or `process.output`, end the job with
+`process.cancel` and find it again with `process.list`. A job keeps running when
+the caller disconnects or the helper restarts; its output and exit status stay on
+the device for seven days. A job cut short by a device restart reports
+`interrupted`, and one whose outcome cannot be established reports `unknown`.
+
+`amplifier-reach diagnose` reports in one place the program in use, other
+programs of its name on PATH with their versions, the state folder, the connection
+and native readiness, with a repair for each finding that keeps pairings.
+
+A restart request is not a restart. Keep `boot_id` from `system.info`, request the
+restart, then run `amplifier-reach wait --since BOOT_ID`: it waits within a time
+limit and reports separately whether the helper answers, whether the device
+restarted and whether its desktop is ready. When nothing answers it says that the
+cause is unknown instead of guessing.
+
 Human activity yields conflicting input. Wait for idle, re-observe and choose
-fresh work automatically. **Interrupt** cancels active/queued work and releases
-held input; it does not create a persistent lock. No human Resume is required.
+fresh work automatically. **Interrupt** cancels active/queued work, ends background
+jobs in its scope and releases held input; it does not create a persistent lock. No human Resume is required.
 Late actions from cancelled work cannot revive. A new attempt uses a new work
 reference and request ID. Any connected caller may recover work within its mode.
 
