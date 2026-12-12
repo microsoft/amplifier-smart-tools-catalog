@@ -1,7 +1,7 @@
 ---
 smart_tool_format: 1
 name: amplifier-reach
-version: 0.4.4
+version: 0.6.1
 description: >
   Amplifier Reach controls local and remote browsers and computers through
   ordinary tools or optional natural-language tasks. Inspect existing signed-in
@@ -75,8 +75,9 @@ forwarding does not replace authentication.
 
 Read `amplifier-reach setup --help` for reusable prerequisite and extension setup.
 An installing agent can use its existing SSH/native access to prepare the target
-and operate visible setup controls. Connect each chosen Edge profile using the
-bundled extension's supported Load unpacked flow. No browser-store account is
+and operate visible setup controls. Connect each chosen Edge profile with
+`browser.extension.load` on Windows, which makes Edge's clicks itself, or using the
+bundled extension's supported Load unpacked flow elsewhere. No browser-store account is
 required. Verify the profile handshake rather than merely reporting copied files.
 See the [agent setup guide](https://github.com/bkrabach/amplifier-smart-tool-reach/blob/main/docs/AGENT_SETUP.md)
 for platform paths, remote setup and actual MCP-host verification.
