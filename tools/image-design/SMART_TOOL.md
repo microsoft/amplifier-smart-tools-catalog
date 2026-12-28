@@ -1,7 +1,7 @@
 ---
 smart_tool_format: 1
 name: image-design
-version: 0.6.0
+version: 0.7.0
 description: >-
   Image creation and editing workspace
 use_cases:
@@ -32,6 +32,12 @@ requires:
       Without it, the agentic capabilities cannot run through codex.
     optional: true
     install: https://developers.openai.com/codex/auth
+  - name: elevenlabs-account
+    purpose: >-
+      An ElevenLabs account, signed in to once with `image-design sign-in-image-provider`, for generate-elevenlabs-image.
+      Without it, images cannot be made through ElevenLabs.
+    optional: true
+    install: https://elevenlabs.io/app/sign-up
   - name: claude-credentials
     purpose: >-
       ANTHROPIC_API_KEY, or a cloud provider's credentials, for the claude agent provider.
