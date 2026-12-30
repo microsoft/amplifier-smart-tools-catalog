@@ -1,7 +1,7 @@
 ---
 smart_tool_format: 1
 name: amplifier-reach
-version: 0.6.12
+version: 0.6.13
 description: >
   Amplifier Reach controls local and remote browsers and computers through
   ordinary tools or optional natural-language tasks. Inspect existing signed-in
@@ -149,6 +149,14 @@ the device for seven days. A job cut short by a device restart reports
 `amplifier-reach diagnose` reports in one place the program in use, other
 programs of its name on PATH with their versions, the state folder, the connection
 and native readiness, with a repair for each finding that keeps pairings.
+
+`amplifier-reach diagnostics` (and the ordinary `system.diagnostics` method,
+requiring full-computer access) collects a single read-only, redacted structured
+diagnostics payload for the Amplifier installation on this computer or a paired
+remote device: platform identity, Amplifier host directories and binary version,
+OS service/daemon status, `/api/health` probe, running Amplifier/Reach processes,
+Reach helper status, and a bounded redacted tail of recent host log errors. Pass
+`--json` for machine-readable output or omit it for a concise summary.
 
 A restart request is not a restart. Keep `boot_id` from `system.info`, request the
 restart, then run `amplifier-reach wait --since BOOT_ID`: it waits within a time
