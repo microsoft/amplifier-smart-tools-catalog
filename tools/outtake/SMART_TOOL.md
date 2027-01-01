@@ -304,7 +304,25 @@ finding = tool.find(request, grant)
 plan = tool.select(finding["id"], finding["candidates"][0]["id"])
 ```
 
-Provider choices are `openai`, `anthropic`, `gemini`, `github-copilot`, and
+For a self-hosted model, set `VLLM_BASE_URL` in the Outtake process to a trusted
+API base including `/v1`. Set `VLLM_API_KEY` only if required by that server.
+Use `provider="vllm"` and the server's advertised model ID or routing alias
+in the same grant above. Choose a server that supports Responses API tool calls.
+Enable frames and vision only for a model that accepts images. The host endpoint
+receives the authorized evidence even when it is on another machine. Credentials
+and endpoints stay out of grants. The dashboard checks configuration only.
+An unavailable endpoint or model never triggers a switch to a cloud provider.
+
+For fleet routers use a grant with `provider="vllm", model="auto:qwen"` to
+require Qwen. Each new authorized search reads `GET /v1/models` and pins a
+concrete Qwen served by vLLM. The fleet alias can suggest a candidate but
+is never sent for generation. Successful responses must confirm the pinned
+ID and runtime in `X-Fleet-Model` and `X-Fleet-Runtime`. Discovery failure
+stops before reservation. Retained findings include the original grant and
+`resolved_model`, and replay needs no router access. Explicit IDs and aliases
+on other servers retain their server-defined routing and fallback behavior.
+
+Other choices are `openai`, `anthropic`, `gemini`, `github-copilot`, and
 `openai-chatgpt`. For the three API-key providers, set respectively
 `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `GOOGLE_API_KEY` (`GEMINI_API_KEY` is a
 fallback). Keys stay in process memory and never enter retained grant/result data.
