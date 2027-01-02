@@ -1,8 +1,8 @@
 {
-  "last_success": "2027-01-01T03:25:11Z",
+  "last_success": "2027-01-02T03:22:09Z",
   "original_manifest_path": "common/amplifier_reach/SMART_TOOL.md",
   "source": {
-    "commit": "3e6b262cc03d0fe9673e252da4aa04ba4508f595",
+    "commit": "a8d33cad7ae514a2e94870228fa8d506c3b69036",
     "path": ".",
     "ref": "main",
     "repository": "https://github.com/bkrabach/amplifier-smart-tool-reach.git"

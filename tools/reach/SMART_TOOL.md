@@ -1,7 +1,7 @@
 ---
 smart_tool_format: 1
 name: amplifier-reach
-version: 0.6.13
+version: 0.6.14
 description: >
   Amplifier Reach controls local and remote browsers and computers through
   ordinary tools or optional natural-language tasks. Inspect existing signed-in
@@ -70,11 +70,20 @@ Open **Amplifier Reach** or run `amplifier-reach serve --open --remote` on the
 target. `amplifier-reach open` reopens its existing local dashboard. A local caller
 uses private saved credentials automatically. Remote callers pair once using the
 helper's code and verified TLS identity. Select **Observe only**, **Browser only**,
-or **Full computer use** when issuing the code: `observe-only` allows read-only
-discovery and observation (`desktop.displays`, `desktop.targets`, `desktop.foreground`,
-`desktop.observe`, `browser.profiles`, `browser.targets`, `browser.observe`, and
-status reads) and refuses every mutation; `full-computer` includes apps, files and
-programs. Existing defaults are unchanged. Built-in app/host sensitive-target
+or **Full computer use** when issuing the code, or change any connected assistant's
+access mode in place later from the dashboard, `amplifier-reach links update --link-id ID`,
+or `links.update` (without disconnecting or re-pairing). Connected assistants can
+inspect their own link with `links.self`; when assistant self-service is enabled
+(`links.settings` or the dashboard toggle, off by default), any connected assistant
+can also switch its own access mode (including to `full-computer`) and name in
+place via `links.update` without `link_id`. Local `amplifier-reach connect` preserves
+an existing link's live mode unless `--access-mode` is passed explicitly.
+`observe-only` allows read-only discovery and observation (`desktop.displays`,
+`desktop.targets`, `desktop.foreground`, `desktop.observe`, `browser.profiles`,
+`browser.targets`, `browser.observe`, `links.self`, and status reads) and refuses
+all mutations unless assistant self-service is explicitly enabled for own-link
+`links.update`; `full-computer` includes apps, files, programs and link
+administration. Link mutations are refused inside `operations.batch`. Existing defaults are unchanged. Built-in app/host sensitive-target
 filtering and private-tab refusal apply automatically only to `observe-only`;
 explicit `denylist` filtering applies in every mode. App names match exactly
 (case-insensitive, optional `.app` suffix), desktop window titles match exactly
